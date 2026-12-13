@@ -1,0 +1,8 @@
+[
+  {"id":"ava","name":"Ava Rowan","email":"ava@example.com","role":"employee","enabled":true,"department":"Operations","manager":"mina"},
+  {"id":"liam","name":"Liam Arden","email":"liam@example.com","role":"employee","enabled":true,"department":"Engineering","manager":"mina"},
+  {"id":"mina","name":"Mina Holt","email":"mina@example.com","role":"manager","enabled":true,"department":"Operations"},
+  {"id":"eli","name":"Eli Quinn","email":"eli@example.com","role":"support","enabled":true,"department":"IT"},
+  {"id":"rhea","name":"Rhea Vale","email":"rhea@example.com","role":"security","enabled":true,"department":"Security"},
+  {"id":"zoe","name":"Zoe Hart","email":"zoe@example.com","role":"employee","enabled":false,"department":"Operations","manager":"mina"}
+]

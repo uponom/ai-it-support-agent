@@ -1,0 +1,11 @@
+{
+  "microsoft-365": {"name":"Microsoft 365","departments":[],"assigned":["ava","liam","mina","eli","rhea"],"manager_approval":false,"license_required":true},
+  "slack": {"name":"Slack","departments":[],"assigned":["ava","liam","mina","eli","rhea"],"manager_approval":false,"license_required":false},
+  "google-workspace": {"name":"Google Workspace","departments":[],"assigned":[],"manager_approval":true,"license_required":true},
+  "jira": {"name":"Jira","departments":["Engineering","IT"],"assigned":["liam","eli"],"manager_approval":true,"license_required":true},
+  "confluence": {"name":"Confluence","departments":[],"assigned":["liam","eli"],"manager_approval":true,"license_required":true},
+  "finance-reporting": {"name":"Finance Reporting Portal","departments":["Operations","Finance"],"assigned":["mina"],"manager_approval":true,"license_required":false},
+  "hr-portal": {"name":"HR Portal","departments":[],"assigned":["ava","liam","mina","eli","rhea"],"manager_approval":false,"license_required":false},
+  "visio": {"name":"Microsoft Visio","departments":[],"assigned":[],"manager_approval":true,"license_required":true},
+  "developer-tools": {"name":"Developer Tools","departments":["Engineering"],"assigned":["liam"],"manager_approval":true,"license_required":true}
+}

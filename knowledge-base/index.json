@@ -1,0 +1,82 @@
+{
+  "KB-101": {
+    "title": "Microsoft 365 access on managed devices",
+    "access": "employee",
+    "tags": "m365 office mail outlook conditional access macbook"
+  },
+  "KB-102": {
+    "title": "macOS compliance and security updates",
+    "access": "employee",
+    "tags": "mac macbook jamf macOS overdue software required update security",
+    "platform": "macOS"
+  },
+  "KB-103": {
+    "title": "FileVault status verification",
+    "access": "employee",
+    "tags": "filevault encryption encrypted mac macbook",
+    "platform": "macOS"
+  },
+  "KB-104": {
+    "title": "Windows compliance and BitLocker",
+    "access": "employee",
+    "tags": "windows intune laptop bitlocker suspended protection drive",
+    "platform": "Windows"
+  },
+  "KB-105": {
+    "title": "Windows security updates",
+    "access": "employee",
+    "tags": "windows updates patch security intune",
+    "platform": "Windows"
+  },
+  "KB-106": {
+    "title": "Platform SSO troubleshooting",
+    "access": "employee",
+    "tags": "platform sso sign-in macos jamf registration",
+    "platform": "macOS"
+  },
+  "KB-107": {
+    "title": "Corporate password reset and self-service",
+    "access": "employee",
+    "tags": "password forgot reset forgotten sspr account credential locked"
+  },
+  "KB-108": {
+    "title": "Request application access",
+    "access": "employee",
+    "tags": "access finance reporting portal entitlement manager approval applications"
+  },
+  "KB-109": {
+    "title": "Request a software license",
+    "access": "employee",
+    "tags": "software license visio approval subscription application"
+  },
+  "KB-110": {
+    "title": "VPN troubleshooting",
+    "access": "employee",
+    "tags": "vpn tunnel remote network connection"
+  },
+  "KB-111": {
+    "title": "Escalate to IT support",
+    "access": "employee",
+    "tags": "ticket escalation unresolved help desk support"
+  },
+  "KB-112": {
+    "title": "Corporate AI usage policy",
+    "access": "employee",
+    "tags": "ai model prompt data policy"
+  },
+  "KB-113": {
+    "title": "Information security and incident reporting",
+    "access": "employee",
+    "tags": "information security incident credentials report"
+  },
+  "KB-114": {
+    "title": "Review Conditional Access sign-in evidence",
+    "access": "it",
+    "tags": "conditional access denial sign-in logs restricted investigation"
+  },
+  "KB-115": {
+    "title": "Conditional Access and device compliance",
+    "access": "employee",
+    "tags": "conditional access conditional device compliance sign-in"
+  }
+}

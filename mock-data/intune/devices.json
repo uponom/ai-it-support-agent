@@ -1,0 +1,9 @@
+[
+  {
+    "device_id":"win-2042","owner_id":"liam","name":"OR-WIN-2042","platform":"Windows",
+    "os_version":"Windows 11 24H2","last_sync_at":"2026-12-11T06:00:00Z",
+    "compliance_status":"non-compliant","reason":"BitLocker protection is suspended",
+    "required_update":null,"encryption_status":"BitLocker suspended","defender_status":"active",
+    "installed_apps":["Microsoft 365","Company Portal"]
+  }
+]

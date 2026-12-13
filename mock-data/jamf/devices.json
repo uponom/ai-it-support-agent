@@ -1,0 +1,18 @@
+[
+  {
+    "device_id":"mac-1042","owner_id":"ava","name":"OR-MAC-1042","platform":"macOS",
+    "model":"MacBook Air","os_version":"15.3","last_inventory_at":"2026-12-11T09:30:00Z",
+    "compliance_status":"non-compliant","reason":"Required macOS security update is overdue",
+    "required_update":"macOS 15.7.3","encryption_status":"FileVault enabled","recovery_key_escrowed":true,
+    "bootstrap_token_escrowed":true,"mdm_enrolled":true,"platform_sso_status":"registered",
+    "installed_apps":["Microsoft 365","Slack","Company Portal"]
+  },
+  {
+    "device_id":"mac-1043","owner_id":"mina","name":"OR-MAC-1043","platform":"macOS",
+    "model":"MacBook Pro","os_version":"15.7.3","last_inventory_at":"2026-12-11T09:30:00Z",
+    "compliance_status":"compliant","reason":"All monitored requirements are satisfied",
+    "required_update":null,"encryption_status":"FileVault enabled","recovery_key_escrowed":true,
+    "bootstrap_token_escrowed":true,"mdm_enrolled":true,"platform_sso_status":"registered",
+    "installed_apps":["Microsoft 365","Company Portal"]
+  }
+]
