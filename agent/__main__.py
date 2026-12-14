@@ -1,15 +1,18 @@
 """Interactive CLI for the AI IT Support Agent."""
 import argparse
+from importlib.util import find_spec
 import json
 from pathlib import Path
 import sqlite3
 
 from .local_ollama import run_isolated
+from .microsoft_learn import lookup_error
 from .mock import Mock, SCENARIOS
 from .providers import Ollama, ProviderError
 from .runtime import Session, printable
 from .state import State, WorkflowError
 from .support import actors, application_access
+from .tools import Dispatcher
 
 HELP = """Commands
   /ticket TITLE      Draft a support ticket using a fictional title
@@ -31,6 +34,8 @@ def show_reply(reply) -> None:
     if reply.articles:
         sources = ", ".join(f"{key} {title}" for key, title in reply.articles.items())
         print(f"  Sources | {sources}")
+    for url in reply.learn_urls:
+        print(f"  Microsoft Learn | {url}")
 
 
 def interactive(session: Session) -> int:
@@ -42,7 +47,7 @@ def interactive(session: Session) -> int:
         except (EOFError, KeyboardInterrupt):
             print()
             return 0
-        if not line:
+        if not line and not session.awaiting_error_code:
             continue
         command, _, argument = line.partition(" ")
         argument = argument.strip()
@@ -88,7 +93,7 @@ def interactive(session: Session) -> int:
             elif command == "/audit":
                 for event in session.state.audit(session.actor):
                     print(json.dumps(event))
-            elif command.startswith("/"):
+            elif command.startswith("/") and not session.awaiting_error_code:
                 print("Unknown command. Type /help for commands.")
             else:
                 show_reply(session.ask(line))
@@ -102,10 +107,17 @@ def main(argv=None) -> int:
     parser.add_argument("--actor", choices=identities)
     parser.add_argument("--mode", choices=["ollama", "mock"], default="ollama")
     parser.add_argument("--existing-server", action="store_true", help="Use a configured local Ollama server.")
+    parser.add_argument("--microsoft-learn", action=argparse.BooleanOptionalAction,
+                        help="Enable Microsoft Learn MCP lookups (default in Ollama mode).")
     parser.add_argument("--scenario", choices=SCENARIOS, default="mac", help="Select the mock conversation script.")
     parser.add_argument("--ask", help="Run one request and exit.")
     parser.add_argument("--db", type=Path, default=Path(".runtime/support.sqlite"))
     args = parser.parse_args(argv)
+    if args.microsoft_learn and args.mode == "mock":
+        parser.error("--microsoft-learn requires Ollama mode.")
+    learn_enabled = args.mode == "ollama" and args.microsoft_learn is not False
+    if learn_enabled and find_spec("mcp") is None:
+        parser.error("Install the microsoft-learn dependency group, or use --no-microsoft-learn for local tools only.")
     actor_id = args.actor
     if actor_id is None:
         print("Select a fictional identity for development use.")
@@ -129,7 +141,10 @@ def main(argv=None) -> int:
             print(f"LOCAL OLLAMA mode | {provider.model}")
             if actor.allowed:
                 provider.verify_model()
-        session = Session(actor, provider, State(args.db))
+        dispatcher = Dispatcher(learn_lookup=lookup_error if learn_enabled else None)
+        if learn_enabled:
+            print("MICROSOFT LEARN MCP | Sign-in error lookups send search text to Microsoft Learn.")
+        session = Session(actor, provider, State(args.db), dispatcher)
         if args.ask is None:
             return interactive(session)
         reply = session.ask(args.ask)

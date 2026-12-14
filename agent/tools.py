@@ -3,6 +3,7 @@ from dataclasses import dataclass
 import re
 
 from .endpoint import EndpointError, endpoint_call
+from .microsoft_learn import MAX_LOOKUP_LENGTH, LearnUnavailable
 from .support import Actor, KnowledgeBase, application_access, device_owners
 
 
@@ -30,6 +31,7 @@ class Tool:
 
 
 DEVICE = {"device_id": {"type": "string", "pattern": "^(mac|win)-[0-9]{4}$"}}
+LEARN_TOOL = "lookup_microsoft_error"
 CATALOG = {
     "list_my_devices": Tool("List devices assigned to the signed-in employee.", {}),
     "get_device_compliance": Tool(
@@ -47,8 +49,12 @@ CATALOG = {
         "Check assignment, eligibility and approvals when the user asks for application access. "
         "Use app_id finance-reporting for Finance Reporting Portal or microsoft-365 for Microsoft 365.",
         {"app_id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 40}}),
+    LEARN_TOOL: Tool(
+        "Look up the error code or displayed message on Microsoft Learn. "
+        "Copy just the exact code or message from the user's latest reply.",
+        {"code": {"type": "string", "maxLength": MAX_LOOKUP_LENGTH, "pattern": r"[\s\S]+"}}),
 }
-SCHEMAS = [tool.schema(name) for name, tool in CATALOG.items()]
+SCHEMAS = [tool.schema(name) for name, tool in CATALOG.items() if name != LEARN_TOOL]
 
 
 @dataclass(frozen=True)
@@ -64,11 +70,12 @@ def failure(decision: str, code: str, attempts: int = 0) -> Outcome:
 
 
 class Dispatcher:
-    def __init__(self, connector=endpoint_call):
+    def __init__(self, connector=endpoint_call, *, learn_lookup=None):
         self.connector = connector
         self.kb = KnowledgeBase()
+        self.learn_lookup = learn_lookup
 
-    def call(self, actor: Actor, name: str, arguments) -> Outcome:
+    def call(self, actor: Actor, name: str, arguments, *, lookup_text=None) -> Outcome:
         if not actor.allowed:
             return failure("deny", "inactive_identity")
         tool = CATALOG.get(name)
@@ -76,6 +83,20 @@ class Dispatcher:
             return failure("deny", "unknown_tool")
         if not tool.accepts(arguments):
             return failure("deny", "invalid_arguments")
+
+        if name == LEARN_TOOL:
+            if self.learn_lookup is None:
+                return failure("deny", "tool_disabled")
+            code = arguments["code"]
+            if code != lookup_text:
+                return failure("deny", "unverified_error_code")
+            try:
+                documents = self.learn_lookup(code)
+            except LearnUnavailable:
+                return failure("allow", "service_unavailable", 1)
+            if not documents:
+                return failure("allow", "not_found", 1)
+            return Outcome("allow", "ok", {"microsoft_learn": documents}, 1)
 
         device_id = arguments.get("device_id")
         if device_id and not actor.is_it and device_owners().get(device_id) != actor.id:

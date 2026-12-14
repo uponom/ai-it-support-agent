@@ -1,6 +1,6 @@
 # Authorization matrix
 
-This is the initial policy. All actors are fictional local development identities.
+All actors are fictional local development identities. Tools use the actor bound to the CLI session.
 
 | Operation | Active employee or manager | Active support or security | Disabled or unknown |
 |---|---|---|---|
@@ -8,6 +8,7 @@ This is the initial policy. All actors are fictional local development identitie
 | Read device compliance or encryption | Own devices | Any device | Deny |
 | Search employee knowledge | Allow | Allow | Deny |
 | Search IT-restricted knowledge | Deny | Allow | Deny |
+| Look up a sign-in error via Microsoft Learn MCP | Allow when the adapter is enabled and the runtime authorizes the current error reply or AADSTS code | Same policy as any active actor | Deny |
 | Save or read a simulated support ticket | Own ticket, with explicit confirmation to save | Own ticket, with explicit confirmation to save | Deny |
 | Read app status and request application access | Own assignment and eligible requests, with explicit confirmation to save | Same policy as any active actor | Deny |
 | Grant application access or privileged roles | Deny | Deny | Deny |
